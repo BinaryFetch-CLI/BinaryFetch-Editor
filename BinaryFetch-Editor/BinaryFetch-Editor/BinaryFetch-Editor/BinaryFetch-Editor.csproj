@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <Product>BinaryFetch Editor</Product>
+    <AssemblyName>BinaryFetch-Editor</AssemblyName>
+    <RootNamespace>BinaryFetchEditor</RootNamespace>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Standalone single EXE: .NET and Windows App SDK are inside it -->
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="bin\**;obj\**" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250205002" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icon.png;icon.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Replace icon.png (256x256) and icon.ico is rebuilt from it -->
+  <UsingTask TaskName="PngToIco" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Png Required="true" />
+      <Ico Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var png = System.IO.File.ReadAllBytes(Png);
+        using (var w = new System.IO.BinaryWriter(System.IO.File.Create(Ico)))
+        {
+            w.Write((short)0); w.Write((short)1); w.Write((short)1);
+            w.Write((byte)0); w.Write((byte)0); w.Write((byte)0); w.Write((byte)0);
+            w.Write((short)1); w.Write((short)32);
+            w.Write(png.Length); w.Write(22);
+            w.Write(png);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BuildIcon" BeforeTargets="BeforeBuild;CoreCompile" Inputs="icon.png" Outputs="icon.ico">
+    <PngToIco Png="$(MSBuildProjectDirectory)\icon.png" Ico="$(MSBuildProjectDirectory)\icon.ico" />
+  </Target>
+</Project>

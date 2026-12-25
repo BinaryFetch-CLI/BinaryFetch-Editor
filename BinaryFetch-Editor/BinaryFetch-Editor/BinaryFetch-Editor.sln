@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinaryFetch-Editor", "BinaryFetch-Editor\BinaryFetch-Editor.csproj", "{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinaryFetch-Editor.Tests", "BinaryFetch-Editor.Tests\BinaryFetch-Editor.Tests.csproj", "{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|ARM64 = Debug|ARM64
+		Release|x64 = Release|x64
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Debug|x64.ActiveCfg = Debug|x64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Debug|x64.Build.0 = Debug|x64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Debug|ARM64.Build.0 = Debug|ARM64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Release|x64.ActiveCfg = Release|x64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Release|x64.Build.0 = Release|x64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Release|ARM64.ActiveCfg = Release|ARM64
+		{6B1D2C4E-8F3A-4B7E-9C51-2A7D4E8F1B30}.Release|ARM64.Build.0 = Release|ARM64
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Debug|x64.Build.0 = Debug|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Release|x64.ActiveCfg = Release|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Release|x64.Build.0 = Release|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{9E4A7F12-3C6B-4D8A-B2F5-71C0A9D35E64}.Release|ARM64.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

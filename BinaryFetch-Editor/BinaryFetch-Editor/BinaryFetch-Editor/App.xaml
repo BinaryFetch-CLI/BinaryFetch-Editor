@@ -1,0 +1,41 @@
+<Application x:Class="BinaryFetchEditor.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <x:Double x:Key="ControlContentThemeFontSize">12.5</x:Double>
+            <Color x:Key="SystemAccentColor">#6A5CFF</Color>
+            <Color x:Key="SystemAccentColorLight2">#8F86FF</Color>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <LinearGradientBrush x:Key="ToggleSwitchFillOn" StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#6A5CFF" Offset="0" /><GradientStop Color="#3DB5FF" Offset="1" />
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="ToggleSwitchFillOnPointerOver" StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#7A6DFF" Offset="0" /><GradientStop Color="#55C0FF" Offset="1" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+                    <LinearGradientBrush x:Key="SliderTrackValueFill" StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#6A5CFF" Offset="0" /><GradientStop Color="#3DB5FF" Offset="1" />
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="SliderTrackValueFillPointerOver" StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#7A6DFF" Offset="0" /><GradientStop Color="#55C0FF" Offset="1" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SliderTrackFill" Color="#2C303D" />
+                    <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#343949" />
+                    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#DDE4FF" />
+                    <SolidColorBrush x:Key="SliderOuterThumbBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#0D0E13" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#101118" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0D0E13" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
