@@ -23,6 +23,7 @@ Edit media, layout, colors, and art without touching JSON by hand.</p>
 BinaryFetch Editor reads the same `BinaryFetch_Config.jsonc` and `BinaryArt.txt` files that BinaryFetch itself uses. It does not introduce a second configuration format, does not use a database, and does not maintain its own state. Every change is applied to the original files, preserving comments, formatting, key order, and the exact spelling of values that were not modified.
 
 The editor targets users who want to configure BinaryFetch visually, and developers who want a reproducible, safe way to script or template BinaryFetch configurations across machines.
+![Alt text](https://github.com/BinaryFetch-CLI/BinaryFetch-Editor/blob/main/BinaryFetch-icons/BinaryFetch_editor.png?raw=true)
 
 ### Quick facts
 
